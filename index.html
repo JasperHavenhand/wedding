@@ -271,6 +271,19 @@
   .event .what h3 { font-family: var(--display); font-weight: 500; font-size: 1.2rem; }
   .event .what p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.15rem; }
 
+  /* menu */
+  .courses {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem 2.5rem; max-width: 900px; margin-inline: auto; text-align: center;
+  }
+  .course h3 {
+    font-family: var(--body); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage);
+  }
+  .dish { margin-top: 1.3rem; }
+  .dish .name { font-family: var(--display); font-size: 1.15rem; line-height: 1.3; }
+  .dish .with { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.2rem; }
+
   /* cards (travel & stay) */
   .cards {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -355,7 +368,7 @@
       max-height: 0; overflow: hidden;
       transition: max-height 0.3s ease;
     }
-    .nav-links.open { max-height: 320px; }
+    .nav-links.open { max-height: 400px; }
     .nav-links li { border-top: 1px solid var(--line); }
     .nav-links a { display: block; padding: 1rem var(--gutter); }
     .nav-links a::after { display: none; }
@@ -381,6 +394,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#details">Details</a></li>
       <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#menu">Menu</a></li>
       <li><a href="#travel">Travel &amp; stay</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#rsvp">RSVP</a></li>
@@ -473,8 +487,38 @@
   </div>
 </section>
 
+<!-- ================= MENU ================= -->
+<section id="menu">
+  <img class="border tl" src="images/borders/border-1-1.png" alt="" aria-hidden="true" width="155" height="175" style="--w:155" loading="lazy">
+  <img class="border tr" src="images/borders/border-1-2.png" alt="" aria-hidden="true" width="102" height="159" style="--w:102" loading="lazy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Wedding breakfast</p>
+      <h2 class="section-title">The menu</h2>
+    </div>
+
+    <!-- EDIT: courses and dishes. .name is the dish, .with is what comes with it -->
+    <div class="courses reveal">
+      <div class="course">
+        <h3>Starters</h3>
+        <div class="dish"><div class="name">Wild mushroom and lemon thyme risotto</div><div class="with">Parmesan, truffle</div></div>
+        <div class="dish"><div class="name">Cured salmon</div><div class="with">Salted cucumber, whipped yoghurt, dill oil</div></div>
+      </div>
+      <div class="course">
+        <h3>Mains</h3>
+        <div class="dish"><div class="name">Seared cod supreme</div><div class="with">Potato velouté, crayfish, black kale</div></div>
+        <div class="dish"><div class="name">Potato gnocchi</div><div class="with">Butternut squash, pine nuts, sage, pickled chilli</div></div>
+      </div>
+      <div class="course">
+        <h3>Pudding</h3>
+        <div class="dish"><div class="name">Sticky toffee pudding</div><div class="with">Butterscotch, vanilla ice cream</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= TRAVEL & STAY ================= -->
-<section id="travel">
+<section id="travel" class="alt">
   <img class="border tl" src="images/borders/border-2-1.png" alt="" aria-hidden="true" width="230" height="70" style="--w:230" loading="lazy">
   <img class="border br" src="images/borders/border-1-6.png" alt="" aria-hidden="true" width="240" height="272" style="--w:240" loading="lazy">
   <div class="wrap">
@@ -506,7 +550,7 @@
 </section>
 
 <!-- ================= FAQ ================= -->
-<section id="faq" class="alt">
+<section id="faq">
   <img class="border r" src="images/borders/border-2-6.png" alt="" aria-hidden="true" width="64" height="261" style="--w:64" loading="lazy">
   <img class="border bl" src="images/borders/border-2-5.png" alt="" aria-hidden="true" width="227" height="297" style="--w:227" loading="lazy">
   <div class="wrap">
@@ -562,7 +606,7 @@
          Replace the href with your form's share link.
          ============================================================ -->
     <p style="margin-top:2rem;">
-      <a class="btn" href="https://forms.gle/REPLACE_WITH_YOUR_FORM" target="_blank" rel="noopener">RSVP now</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScDdHvta59sDJH80K6qmbgr9vJvJ5HeRMu2FOkMdkImjzF3EA/viewform" target="_blank" rel="noopener">RSVP now</a>
     </p>
 
     <!-- ============================================================
@@ -625,7 +669,7 @@
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['details','schedule','travel','faq','rsvp'].forEach(id => {
+  ['details','schedule','menu','travel','faq','rsvp'].forEach(id => {
     const el = document.getElementById(id); if (el) spy.observe(el);
   });
 </script>
